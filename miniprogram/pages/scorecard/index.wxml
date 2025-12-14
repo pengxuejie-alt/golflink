@@ -1,0 +1,169 @@
+<view class="scorecard-container">
+  
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">返回</view>
+    <view class="nav-title">比赛计分卡</view>
+    <view class="nav-right" bindtap="saveScores">保存</view>
+  </view>
+
+  <view class="match-info">
+    <view class="match-name">{{matchInfo.name || '比赛名称'}}</view>
+    <view class="match-time">{{matchInfo.start_time || '比赛时间'}}</view>
+  </view>
+
+  <block wx:if="{{canRenderTable}}">
+    <scroll-view class="scorecard-scroll" 
+                 scroll-x="true" 
+                 enhanced="true" 
+                 show-scrollbar="{{false}}" 
+                 scroll-left="{{holeScrollLeft}}">
+      <view class="scorecard-table">
+        
+        <view class="table-row header-row">
+          <view class="cell player-header">球员</view>
+          <block wx:for="{{holePars}}" wx:key="index">
+            <view class="cell hole-par-header {{currentHole === index+1 ? 'active' : ''}}" 
+                  bindtap="switchHole" 
+                  data-hole="{{index+1}}">
+              <view class="hole-number">{{index+1}}</view>
+              <view class="par-value">P{{item}}</view>
+            </view>
+          </block>
+          
+          <view class="cell summary-header front-nine">前9</view>
+          <view class="cell summary-header back-nine">后9</view>
+          <view class="cell summary-header total-diff">差值</view>
+          <view class="cell summary-header total-strokes">总杆</view>
+        </view>
+
+        <block wx:for="{{players}}" wx:key="id" wx:for-item="player">
+          <view class="table-row player-row">
+            <view class="cell player-cell">
+              <image class="player-avatar" src="{{player.avatar}}"></image>
+              <view class="player-info">
+                <view class="player-name">{{player.name}}</view>
+                <view class="player-badge" wx:if="{{player.isCurrentUser}}">(我)</view>
+              </view>
+            </view>
+
+            <block wx:for="{{scoresData[player.id]}}" wx:key="hole_number" wx:for-item="score">
+              <view class="cell score-cell {{currentHole === score.hole_number ? 'current-hole' : ''}}"
+                    bindtap="openScoreModal" 
+                    data-hole="{{score.hole_number}}">
+                <view class="stroke-diff-display {{score.className}}">
+                  {{score.strokes > 0 ? (score.strokeDiff > 0 ? '+' : '') + score.strokeDiff : '--'}}
+                </view>
+              </view>
+            </block>
+
+            <view class="cell summary-cell front-nine">
+              <view class="summary-value {{summaryData[player.id].frontDiffClass}}">
+                {{summaryData[player.id].totalStrokes > 0 ? (summaryData[player.id].frontDiff > 0 ? '+' : '') + summaryData[player.id].frontDiff : '--'}}
+              </view>
+            </view>
+            <view class="cell summary-cell back-nine">
+              <view class="summary-value {{summaryData[player.id].backDiffClass}}">
+                {{summaryData[player.id].totalStrokes > 0 ? (summaryData[player.id].backDiff > 0 ? '+' : '') + summaryData[player.id].backDiff : '--'}}
+              </view>
+            </view>
+            <view class="cell total-diff-cell">
+              <view class="total-diff-value {{summaryData[player.id].totalDiffClass}}">
+                {{summaryData[player.id].totalStrokes > 0 ? (summaryData[player.id].totalDiff > 0 ? '+' : '') + summaryData[player.id].totalDiff : '--'}}
+              </view>
+            </view>
+            <view class="cell total-strokes-cell">
+              <view class="total-score">
+                {{summaryData[player.id].totalStrokes > 0 ? summaryData[player.id].totalStrokes : '--'}}
+              </view>
+            </view>
+
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </block>
+
+  <view class="bottom-action-bar">
+    <view class="action-bar-content">
+        <view class="hole-status-info">
+            <view class="hole-title">第{{currentHole}}洞</view>
+            <view class="hole-par-tips">标准杆: {{holePars[currentHole-1]}}</view>
+        </view>
+        
+        <view class="bottom-btns-group">
+            <button class="btn-clear-hole" bindtap="clearCurrentHoleScores">清空当前洞</button>
+            <button class="btn-primary btn-save-hole" bindtap="openScoreModal">
+                实时录入/保存
+            </button>
+            <button class="btn-primary btn-end-match" bindtap="completeMatch">结束比赛</button>
+        </view>
+    </view>
+  </view>
+  
+  <view class="add-player-area">
+    <view class="btn-add-player" bindtap="showQRCodeModal">
+      + 邀请/添加球手
+    </view>
+  </view>
+
+
+  <view class="score-modal-overlay" wx:if="{{showModal}}" bindtap="closeScoreModal">
+    <view class="score-modal-content" catchtap="stopBubble">
+      <view class="modal-header">
+        <text class="modal-title">第{{modalData.holeNumber}}洞 (Par {{modalData.par}})</text>
+        <view class="close-btn" bindtap="closeScoreModal">×</view>
+      </view>
+      
+      <view class="modal-player-list">
+        <block wx:for="{{modalData.modalPlayers}}" wx:key="playerId" wx:for-index="idx">
+          <view class="player-score-row">
+            <view class="player-info-modal">
+                <image class="player-avatar-modal" src="{{item.playerAvatar}}"></image>
+                <text class="modal-pname">{{item.playerName}}</text>
+            </view>
+            
+            <view class="diff-control-modal">
+              <view class="control-btn-modal minus-btn" 
+                    bindtap="adjustSingleStrokeDiff" data-op="minus" data-player-index="{{idx}}">－</view>
+              
+              <view class="diff-display-modal {{item.className}}">
+                {{item.strokes > 0 ? (item.strokeDiff > 0 ? '+' : '') + item.strokeDiff : '--'}}
+              </view>
+              
+              <view class="control-btn-modal plus-btn" 
+                    bindtap="adjustSingleStrokeDiff" data-op="plus" data-player-index="{{idx}}">＋</view>
+            </view>
+           
+            <view class="current-strokes-modal">杆数: {{item.strokes}}</view>
+            <view class="clear-single-btn" bindtap="clearSingleScore" data-player-index="{{idx}}">清除</view>
+          </view>
+        </block>
+      </view>
+      
+      <view class="modal-actions">
+        <view class="action-btn clear-all-btn" bindtap="clearAllScoresInModal">本洞全清</view>
+        <view class="action-btn confirm-btn" bindtap="confirmScore">确认保存</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-bg" wx:if="{{showQRCodeModal}}" bindtap="hideQRCodeModal">
+    <view class="qr-modal" catchtap="stopBubble">
+      <view class="qr-title">扫码加入/围观比赛</view>
+      <image src="{{qrCodeUrl || '/images/qrcode-placeholder.png'}}" class="qr-code-image" mode="aspectFit" />
+      <view class="qr-game-id">比赛ID: {{gameId}}</view>
+      <view class="qr-tip">扫码即可打开比赛首页，选择围观或加入</view>
+      <button class="modal-close-btn" bindtap="hideQRCodeModal">关闭</button>
+    </view>
+  </view>
+
+
+  <loading-state 
+    isLoading="{{loading}}"
+    isDataEmpty="{{!loading && players.length === 0 && !canRenderTable}}"
+    loadingText="正在加载比赛数据..."
+    emptyText="未找到球员信息，请使用“添加球手”按钮邀请玩家。"
+    emptyIcon="/images/avatar-default.png"
+    showAction="{{false}}"
+  />
+</view>

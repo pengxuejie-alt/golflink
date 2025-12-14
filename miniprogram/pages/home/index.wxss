@@ -1,0 +1,401 @@
+/* ------------------------------------- 全局和头部样式 ------------------------------------- */
+
+.home-page {
+  /* 修复：增加底部安全边距，避免与 TabBar 重叠 */
+  padding: 0 0 160rpx 0; 
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-container {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 20rpx;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.user-avatar {
+  width: 100%;
+  height: 100%;
+}
+
+.greeting {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1c1c1e;
+  /* 字体优化 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.handicap {
+  font-size: 24rpx;
+  color: #8e8e93;
+  margin-top: 4rpx;
+}
+
+.header-actions {
+  display: flex;
+}
+
+.action-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+  margin-left: 20rpx;
+}
+
+.action-icon .icon {
+  font-size: 36rpx;
+  color: #1c1c1e;
+  line-height: 1;
+}
+
+/* ------------------------------------- 天气组件样式 ------------------------------------- */
+
+.weather-widget {
+  padding: 0 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.weather-content {
+  background: linear-gradient(135deg, #4a90e2, #50b0f0);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.15);
+}
+
+.location {
+  font-size: 24rpx;
+  opacity: 0.9;
+  margin-bottom: 8rpx;
+}
+
+.temperature {
+  font-size: 72rpx;
+  font-weight: 300;
+}
+
+.weather-desc {
+  font-size: 28rpx;
+  margin-top: 8rpx;
+}
+
+.weather-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.weather-icon {
+  font-size: 48rpx;
+}
+
+.weather-details {
+  font-size: 24rpx;
+  text-align: right;
+}
+
+.weather-item, .weather-uv {
+  opacity: 0.8;
+  margin-top: 5rpx;
+}
+
+/* ------------------------------------- 快速操作样式 ------------------------------------- */
+
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.action-card {
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 0 10rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-card:first-child {
+  margin-left: 0;
+}
+
+.action-card:last-child {
+  margin-right: 0;
+}
+
+.action-icon-bg {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 16rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.create-bg {
+  background-color: #e6f7ff;
+}
+
+.tournaments-bg {
+  background-color: #fff0f6;
+}
+
+.action-icon {
+  font-size: 32rpx;
+}
+
+.action-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1c1c1e;
+}
+
+.action-desc {
+  font-size: 24rpx;
+  color: #8e8e93;
+  margin-top: 4rpx;
+}
+
+
+/* ------------------------------------- 今日比赛模块 V2 ------------------------------------- */
+
+.today-matches {
+  padding: 0 30rpx;
+  padding-bottom: 40rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1c1c1e;
+}
+
+.view-all {
+  font-size: 28rpx;
+  color: #4a90e2;
+}
+
+.chevron {
+  margin-left: 5rpx;
+}
+
+
+/* ------------------ V2 比赛卡片样式 ------------------ */
+
+.match-card-v2 {
+  position: relative;
+  width: 100%;
+  height: 300rpx; 
+  border-radius: 24rpx; 
+  overflow: hidden; 
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1); 
+  box-sizing: border-box; /* 修复兼容性问题 */
+}
+
+.card-background-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  filter: brightness(0.65); /* 调暗，突出文字 */
+  transition: transform 0.3s ease;
+}
+
+.card-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.card-content-v2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  color: white; 
+  z-index: 10; 
+}
+
+/* 修复：状态标签定位到右上角，防止内容被挤压 */
+.card-header {
+  position: absolute; 
+  top: 30rpx;
+  right: 30rpx;
+  z-index: 11; 
+  width: auto; 
+  display: flex;
+  justify-content: flex-end;
+}
+
+.status-badge {
+  background-color: #ff3b30; 
+  color: white;
+  font-size: 20rpx; /* 字体略微缩小 */
+  padding: 6rpx 14rpx;
+  border-radius: 10rpx;
+  font-weight: bold;
+  letter-spacing: 1rpx;
+  /* 字体优化 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.status-badge.upcoming {
+  background-color: #ff9500; 
+}
+
+.match-info-v2 {
+  /* 保持居中或稍靠下 */
+}
+
+.match-name-v2 {
+  font-size: 40rpx; /* 字体增大，增加精美度 */
+  font-weight: 600; /* 加粗 */
+  margin-bottom: 8rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.5); 
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.course-name-v2, .match-time-v2 {
+  font-size: 26rpx;
+  opacity: 0.85;
+  margin-top: 4rpx;
+}
+
+.location-icon, .calendar-icon {
+  margin-right: 8rpx;
+}
+
+.card-footer-v2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  /* 确保在 card-content-v2 的 padding 内 */
+}
+
+.players-section-v2 {
+  display: flex;
+  align-items: center;
+}
+
+.players-avatars-v2 {
+  display: flex;
+  margin-right: 15rpx;
+}
+
+.player-img-v2 {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  border: 3rpx solid white; 
+  margin-left: -10rpx; 
+}
+.player-img-v2:first-child {
+  margin-left: 0; 
+}
+
+.player-count-v2 {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.action-btn-v2 {
+  background-color: white;
+  color: #1c1c1e; 
+  font-size: 26rpx;
+  font-weight: bold;
+  padding: 10rpx 30rpx;
+  height: auto; 
+  line-height: normal; 
+  border-radius: 20rpx;
+  margin: 0; 
+  z-index: 15; /* 确保按钮可点击 */
+}
+
+.match-card-v2:active .card-background-img {
+  transform: scale(1.03);
+}
+
+
+/* ------------------------------------- 底部导航样式 ------------------------------------- */
+
+.bottom-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background-color: #ffffff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  padding-bottom: env(safe-area-inset-bottom); 
+  z-index: 100; /* 确保底部导航在最上层 */
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15rpx 0;
+  color: #8e8e93;
+}
+
+.tab-item.active {
+  color: #4a90e2; 
+}
+
+.tab-icon {
+  font-size: 40rpx;
+  margin-bottom: 4rpx;
+  line-height: 1;
+}
+
+.tab-label {
+  font-size: 22rpx;
+}

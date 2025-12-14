@@ -1,0 +1,216 @@
+/* pages/scorecard/index.wxss (V3 - 标准表格布局) */
+.scorecard-container {
+  min-height: 100vh;
+  background: #f0f3f6; 
+  padding-bottom: 220rpx; /* 留出底部固定操作栏的空间 */
+  font-family: -apple-system, system-ui, sans-serif;
+}
+
+/* 顶部导航栏 (保持简洁) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: white;
+  border-bottom: 1rpx solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 50; 
+}
+.nav-title { font-size: 36rpx; font-weight: 700; color: #333; }
+.nav-left, .nav-right { color: #4a90e2; font-weight: bold; font-size: 30rpx; padding: 10rpx; }
+
+/* 比赛信息 */
+.match-info {
+  background: white;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+.match-name { font-size: 32rpx; color: #333; font-weight: 700; margin-bottom: 6rpx; }
+.match-time { font-size: 24rpx; color: #666; }
+
+/* 表格容器 - 核心优化点 */
+.scorecard-scroll {
+  white-space: nowrap;
+  background: white;
+  margin-top: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08);
+  border-radius: 12rpx; 
+  overflow: hidden; 
+  margin: 20rpx 0; 
+}
+.scorecard-table { 
+    display: inline-block; 
+    min-width: 100%; 
+    border-collapse: collapse; 
+}
+
+/* 行与单元格 */
+.table-row {
+  display: flex;
+  height: 100rpx; 
+  border-bottom: 1rpx solid #f0f0f0;
+  background: white;
+}
+.header-row { height: 80rpx; background-color: #eef3f7; }
+
+.cell {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 90rpx; 
+  min-width: 90rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  border-right: 1rpx solid #f5f5f5;
+  color: #333;
+}
+
+/* 表头和得分颜色/字体 */
+.hole-number { font-size: 28rpx; font-weight: 600; color: #333; }
+.par-value { font-size: 20rpx; color: #666; }
+.summary-header { font-weight: 600; color: #333; font-size: 24rpx; background-color: #e0e7ed; width: 120rpx; min-width: 120rpx;}
+
+/* 球员列 (Sticky Left) */
+.player-header, .player-cell {
+  width: 180rpx; 
+  min-width: 180rpx;
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 10;
+  box-shadow: 2rpx 0 8rpx rgba(0,0,0,0.1); 
+  border-right: 1rpx solid #ddd;
+}
+.player-header { background: #eef3f7; z-index: 11; font-weight: 700; color: #333; }
+.player-cell {
+  padding: 0 10rpx;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12rpx;
+}
+.player-avatar {
+  width: 60rpx; height: 60rpx; border-radius: 50%; border: 2rpx solid #f0f0f0;
+}
+.player-info { display: flex; flex-direction: column; }
+.player-name { font-size: 26rpx; font-weight: 600; color: #333; max-width: 100rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* 汇总列 (Sticky Right) */
+.total-diff-cell, .total-strokes-cell, .summary-cell {
+    position: sticky;
+    right: 0;
+    z-index: 9;
+    border-left: 2rpx solid #ccc;
+    width: 120rpx; 
+    min-width: 120rpx;
+}
+.total-diff-cell { background-color: #fff8f8; } 
+.total-strokes-cell { background-color: #f7faff; border-right: none; } 
+.summary-cell.front-nine { background-color: #f9f9f9; }
+.summary-cell.back-nine { background-color: #f9f9f9; }
+
+
+.stroke-diff-display { font-size: 34rpx; font-weight: 800; }
+.positive { color: #e74c3c; } 
+.negative { color: #27ae60; } 
+.even { color: #555; }     
+
+/* 当前洞高亮 */
+.current-hole { background-color: #e6f7ff; }
+.hole-par-header.active { 
+    background-color: #4a90e2; 
+    color: white; 
+}
+.hole-par-header.active .hole-number, .hole-par-header.active .par-value {
+    color: white;
+}
+
+/* 底部操作固定栏 V3 */
+.bottom-action-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 -4rpx 15rpx rgba(0, 0, 0, 0.1);
+    padding: 20rpx 30rpx;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 100;
+}
+.action-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hole-status-info {
+    text-align: left;
+    width: 25%;
+}
+.hole-title { 
+    font-size: 36rpx; 
+    font-weight: 800; 
+    color: #4a90e2;
+}
+.hole-par-tips { 
+    color: #666; 
+    font-size: 24rpx; 
+}
+
+.bottom-btns-group {
+    display: flex;
+    gap: 15rpx;
+    width: 70%;
+}
+
+.btn-primary, .btn-secondary, .btn-clear-hole {
+    flex: 1;
+    padding: 24rpx 0;
+    border-radius: 12rpx;
+    font-size: 28rpx;
+    font-weight: bold;
+    height: auto;
+    line-height: normal;
+    margin: 0;
+}
+
+.btn-save-hole {
+    background: #4a90e2; 
+    color: white; 
+    flex: 1.5; 
+}
+
+.btn-end-match {
+    background: #e74c3c; 
+    color: white; 
+}
+.btn-clear-hole {
+    background: #f0f0f0;
+    color: #666;
+    flex: 1;
+}
+
+/* 添加球手按钮区域 */
+.add-player-area {
+  padding: 0 30rpx; 
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+}
+.btn-add-player {
+  width: 100%;
+  text-align: center;
+  padding: 18rpx 0; 
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #4a90e2;
+  background: #e6f7ff;
+  border: 1rpx solid #4a90e2;
+}
+
+/* --- 模态框样式 (保持通用性) --- */
+/* (请确保您原有 index.wxss 中其他模态框相关的样式都包含在内) */
+/* ... */

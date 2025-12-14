@@ -1,0 +1,15 @@
+<view class="state-container">
+    <block wx:if="{{isLoading}}">
+        <view class="loading-overlay">
+            <text>{{loadingText}}</text>
+        </view>
+    </block>
+    
+    <block wx:if="{{!isLoading && isDataEmpty}}">
+        <view class="empty-state">
+            <image src="{{emptyIcon}}" class="empty-icon" />
+            <text class="empty-text">{{emptyText}}</text>
+            <button class="empty-action-btn" wx:if="{{showAction}}" bindtap="triggerAction">{{actionText}}</button>
+        </view>
+    </block>
+</view>

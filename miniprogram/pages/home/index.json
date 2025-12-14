@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "loading-state": "../../components/loading-state/loading-state"
+  },
+  "navigationBarTitleText": "Golflink",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black"
+}

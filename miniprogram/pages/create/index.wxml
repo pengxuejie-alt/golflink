@@ -1,0 +1,78 @@
+<view class="create-container">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">‹</view>
+    <view class="title">创建比赛</view>
+  </view>
+
+  <view class="card-section player-card">
+    <view class="card-title">参赛阵容</view>
+    
+    <view class="owner-row">
+      <image class="owner-avatar" src="{{currentUser.avatar}}" mode="aspectFill" />
+      <view class="owner-info">
+        <view class="owner-tag">房主</view>
+        <view class="owner-name">{{currentUser.username || '我自己'}}</view>
+      </view>
+    </view>
+    
+    <view class="selected-players-row" wx:if="{{selectedPlayers.length > 1}}">
+      <block wx:for="{{selectedPlayers}}" wx:key="id" wx:for-index="idx">
+        <view class="player-tag" wx:if="{{!item.isCurrentUser}}" bindtap="removePlayer" data-index="{{idx}}">
+          <image class="tag-avatar" src="{{item.avatar}}" mode="aspectFill" />
+          <view class="tag-name">{{item.name}}</view>
+          <view class="tag-remove">×</view>
+        </view>
+      </block>
+    </view>
+
+    <view class="invite-row">
+      <view class="invite-card qr-card">
+        <view class="invite-icon">🔗</view>
+        <view class="invite-text">二维码邀请</view>
+      </view>
+      <view class="invite-card friends-card" bindtap="showPlayerSelection">
+        <view class="invite-icon">👥</view>
+        <view class="invite-text">添加球友</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card-section form-card">
+    <view class="form-item" bindtap="editMatchName">
+      <view class="form-label">比赛名称</view>
+      <view class="form-content">
+        <view class="form-value">{{matchName}}</view>
+        <view class="form-arrow">›</view>
+      </view>
+    </view>
+    
+    <view class="form-item" bindtap="selectStartTime">
+      <view class="form-label">开球时间</view>
+      <view class="form-content">
+        <view class="form-value">{{startTime}}</view>
+        <view class="form-arrow">›</view>
+      </view>
+    </view>
+    
+    <view class="form-item" bindtap="selectCourse">
+      <view class="form-label">选择球场</view>
+      <view class="form-content">
+        <view class="form-value">{{courseName}}</view>
+        <view class="form-arrow">›</view>
+      </view>
+    </view>
+    
+    <view class="form-item private-item">
+      <view class="form-label">私密比赛</view>
+      <view class="form-content private-content">
+        <switch checked="{{isPrivate}}" bindchange="togglePrivacy" color="#1a1a1a"/>
+        <view class="private-hint">仅凭密码进入</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="submit-btn {{loading ? 'disabled' : ''}}" bindtap="createMatch">
+    <view class="rocket-icon">🚀</view>
+    {{loading ? '创建中...' : '立即开球'}}
+  </view>
+</view>

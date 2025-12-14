@@ -1,0 +1,55 @@
+/* components/loading-state/loading-state.wxss */
+
+.state-container {
+  width: 100%;
+  min-height: 200rpx; /* 至少保证显示空间 */
+}
+
+/* 加载中样式 */
+.loading-overlay { 
+  /* 采用绝对定位，覆盖父容器 */
+  position: absolute; 
+  top: 0; bottom: 0; left: 0; right: 0; 
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 200;
+  display: flex; 
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+  color: #666;
+  font-size: 28rpx;
+}
+.spinner {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 空状态样式 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 0;
+  color: #999;
+  text-align: center;
+}
+.empty-icon {
+  width: 150rpx;
+  height: 150rpx;
+  margin-bottom: 30rpx;
+}
+.empty-text {
+  font-size: 28rpx;
+  margin-bottom: 30rpx;
+  line-height: 1.5;
+}
+.empty-action-btn {
+  background-color: #4a90e2;
+  color: white;
+  font-size: 30rpx;
+  padding: 15rpx 40rpx;
+  border-radius: 40rpx;
+  line-height: normal;
+}

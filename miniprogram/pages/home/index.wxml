@@ -1,0 +1,171 @@
+<view class="home-page">
+    <view class="header">
+        <view class="user-info">
+            <view class="avatar-container">
+                <image 
+                    src="{{userInfo.avatarUrl}}" 
+                    class="user-avatar" 
+                    mode="aspectFill"
+                />
+            </view>
+            <view class="user-details">
+                <view class="greeting">早安, {{userInfo.name}}! 👋</view>
+                <view class="handicap">HCP: {{userInfo.handicap}}</view>
+            </view>
+        </view>
+        <view class="header-actions">
+            <view class="action-icon trophy">
+                <text class="icon">🏆</text>
+            </view>
+            <view class="action-icon plus" bindtap="goToCreate">
+                <text class="icon">+</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="weather-widget">
+        <view class="weather-content">
+            <view class="weather-left">
+                <view class="location">
+                    <text class="location-icon">📍</text>
+                    {{weather.location}}
+                </view>
+                <view class="temperature">{{weather.temperature}}</view>
+                <view class="weather-desc">{{weather.desc}}</view>
+            </view>
+            <view class="weather-right">
+                <view class="weather-icon">☀️</view>
+                <view class="weather-details">
+                    <view class="weather-item">
+                        <text class="wind-icon">🌬️</text> 风力 {{weather.wind}}
+                    </view>
+                    <view class="weather-uv">紫外线: {{weather.uv}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="quick-actions">
+        <view class="action-card create" bindtap="goToCreate">
+            <view class="action-icon-bg create-bg">
+                <text class="action-icon">🚩</text>
+            </view>
+            <view class="action-title">创建比赛</view>
+            <view class="action-desc">开始新的一轮</view>
+        </view>
+        <view class="action-card tournaments" bindtap="goToTournaments">
+            <view class="action-icon-bg tournaments-bg">
+                <text class="action-icon">🏆</text>
+            </view>
+            <view class="action-title">赛事广场</view>
+            <view class="action-desc">查看附近赛事</view>
+        </view>
+    </view>
+
+    <block wx:if="{{!loading}}">
+        <view class="today-matches">
+            <view class="section-header">
+                <view class="section-title">今日比赛 ({{matches.length}})</view>
+                <view class="view-all" bindtap="viewAllMatches">
+                    全部
+                    <text class="chevron">›</text>
+                </view>
+            </view>
+
+            <view 
+                wx:for="{{matches}}" 
+                wx:key="id" 
+                class="match-card-v2"
+                bindtap="enterMatch"
+                data-match-id="{{item.id}}"
+            >
+                <image 
+                    src="{{item.courseImage || 'https://picsum.photos/400/250'}}" 
+                    class="card-background-img" 
+                    mode="aspectFill"
+                />
+                <view class="card-overlay"></view> 
+                
+                <view class="card-content-v2">
+                    <view class="card-header">
+                        <view class="status-badge" wx:if="{{item.status === 'live'}}">
+                            🔴 进行中
+                        </view>
+                        <view class="status-badge upcoming" wx:if="{{item.status === 'upcoming'}}">
+                            预定
+                        </view>
+                    </view>
+
+                    <view class="match-info-v2">
+                        <view class="match-name-v2">{{item.name}}</view>
+                        <view class="course-name-v2">
+                            <text class="location-icon">📍</text>
+                            {{item.courseName}}
+                        </view>
+                        <view class="match-time-v2">
+                            <text class="calendar-icon">📅</text>
+                            {{item.date}}
+                        </view>
+                    </view>
+                    
+                    <view class="card-footer-v2">
+                        <view class="players-section-v2">
+                            <view class="players-avatars-v2">
+                                <block wx:for="{{item.players.slice(0,4)}}" wx:key="id" wx:for-item="player">
+                                    <image 
+                                        src="{{player.avatar || '/images/avatar-default.png'}}" 
+                                        class="player-img-v2" 
+                                        mode="aspectFill"
+                                    />
+                                </block>
+                            </view>
+                            <view class="player-count-v2">共 {{item.players.length}} 人</view>
+                        </view>
+                        
+                        <button 
+                            class="action-btn-v2" 
+                            bindtap="enterScorecard" 
+                            data-match-id="{{item.id}}"
+                            catchtap="enterScorecard"
+                        >
+                            进入记分
+                        </button>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+    <view class="bottom-tab-bar">
+        <view class="tab-item active">
+            <view class="tab-icon">🏠</view>
+            <view class="tab-label">首页</view>
+        </view>
+        <view class="tab-item" bindtap="goToVideos">
+            <view class="tab-icon">🎥</view>
+            <view class="tab-label">视频</view>
+        </view>
+        <view class="tab-item" bindtap="goToFriends">
+            <view class="tab-icon">👥</view>
+            <view class="tab-label">球友</view>
+        </view>
+        <view class="tab-item" bindtap="goToHistory">
+            <view class="tab-icon">📊</view>
+            <view class="tab-label">历史</view>
+        </view>
+        <view class="tab-item" bindtap="goToProfile">
+            <view class="tab-icon">👤</view>
+            <view class="tab-label">我的</view>
+        </view>
+    </view>
+    
+    <loading-state 
+        isLoading="{{loading}}"
+        isDataEmpty="{{!loading && matches.length === 0}}"
+        loadingText="正在获取今日比赛数据..."
+        emptyText="暂无您今日参与或创建的比赛。\n立即创建新的球局！"
+        emptyIcon="/images/empty-match.png"
+        showAction="{{true}}"
+        actionText="创建新比赛"
+        bind:actiontap="goToCreate"
+    />
+</view>
